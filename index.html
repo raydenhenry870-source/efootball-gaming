@@ -94,6 +94,32 @@ EXPLORE PLAYERS
 </button>
 </div>
 
+<section style="padding:25px">
+<h2>🔎 Search Players</h2>
+<input
+  type="text"
+  id="playerSearch"
+  placeholder="Search Mbappe, Messi, Ronaldo..."
+  oninput="searchPlayers()"
+  style="width:100%;padding:15px;border-radius:10px;border:1px solid #00d9ff;background:#14243d;color:white;font-size:16px"
+>
+</section>
+
+<script>
+function searchPlayers() {
+  const search = document
+    .getElementById("playerSearch")
+    .value.toLowerCase();
+
+  document.querySelectorAll(".player").forEach(card => {
+    card.style.display =
+      card.innerText.toLowerCase().includes(search)
+      ? "block"
+      : "none";
+  });
+}
+</script>
+
 
 <section id="players">
 <h2>⭐ Featured Superstars</h2>
