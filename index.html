@@ -85,6 +85,44 @@ color:#aaa
 <a href="#tips">Tips</a>
 </nav>
 
+<section style="padding:25px;text-align:center">
+<h2>🎮 Gamer Account</h2>
+
+<div class="card">
+<h3>Register</h3>
+
+<input id="username" placeholder="Enter username"
+style="width:100%;padding:13px;margin:8px 0">
+
+<input id="email" type="email" placeholder="Enter email"
+style="width:100%;padding:13px;margin:8px 0">
+
+<input id="password" type="password" placeholder="Enter password"
+style="width:100%;padding:13px;margin:8px 0">
+
+<button onclick="register()">Create Account</button>
+
+<p id="accountMessage"></p>
+</div>
+</section>
+
+<script>
+function register() {
+ const username = document.getElementById("username").value;
+ const email = document.getElementById("email").value;
+ const password = document.getElementById("password").value;
+
+ if(!username || !email || !password) {
+   document.getElementById("accountMessage").innerText =
+   "Please fill in all fields.";
+   return;
+ }
+
+ document.getElementById("accountMessage").innerText =
+ "Demo registration complete! Connect a secure account service to create a real account.";
+}
+</script>
+
 <div class="hero" id="home">
 <h2>WELCOME GAMERS!</h2>
 <p>Your ultimate destination for eFootball news,
