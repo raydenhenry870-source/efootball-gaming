@@ -343,6 +343,104 @@ document.getElementById("announcement").value = "";
 }
 </script>
 
+<section id="database" style="padding:25px;background:#080d18;color:white">
+<h2 style="color:#00d9ff">⭐ PLAYER RATINGS DATABASE</h2>
+<p>Search and explore football superstars.</p>
+
+<input
+id="dbSearch"
+type="text"
+placeholder="Search player name..."
+oninput="filterDatabase()"
+style="width:100%;padding:14px;border-radius:9px;margin:10px 0">
+
+<select
+id="dbPosition"
+onchange="filterDatabase()"
+style="width:100%;padding:14px;border-radius:9px;margin:10px 0">
+<option value="All">All Positions</option>
+<option value="CF">Centre Forward (CF)</option>
+<option value="RWF">Right Wing Forward (RWF)</option>
+<option value="LWF">Left Wing Forward (LWF)</option>
+<option value="AMF">Attacking Midfielder (AMF)</option>
+<option value="CMF">Central Midfielder (CMF)</option>
+<option value="DMF">Defensive Midfielder (DMF)</option>
+<option value="CB">Centre Back (CB)</option>
+<option value="GK">Goalkeeper (GK)</option>
+</select>
+
+<p id="dbCount">Loading players...</p>
+
+<div id="playerDatabase"
+style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+</div>
+
+</section>
+
+<style>
+.db-card {
+background:#14243d;
+padding:15px;
+border-radius:12px;
+border:1px solid #00d9ff;
+text-align:center;
+}
+.db-rating {
+font-size:28px;
+color:#00e5ff;
+font-weight:bold;
+}
+.db-card h3 {
+font-size:15px;
+}
+.db-card p {
+color:#b9c9dd;
+font-size:13px;
+}
+</style>
+
+<script>
+const footballPlayers = [
+{name:"Kylian Mbappe",position:"CF",rating:100,club:"Real Madrid"},
+{name:"Lionel Messi",position:"RWF",rating:100,club:"Inter Miami"},
+{name:"Cristiano Ronaldo",position:"CF",rating:99,club:"Al Nassr"},
+{name:"Erling Haaland",position:"CF",rating:99,club:"Manchester City"},
+{name:"Neymar Jr",position:"LWF",rating:98,club:"Santos"},
+{name:"Jude Bellingham",position:"AMF",rating:98,club:"Real Madrid"},
+{name:"Kevin De Bruyne",position:"CMF",rating:97,club:"Napoli"},
+{name:"Rodri",position:"DMF",rating:97,club:"Manchester City"},
+{name:"Virgil van Dijk",position:"CB",rating:97,club:"Liverpool"},
+{name:"Thibaut Courtois",position:"GK",rating:96,club:"Real Madrid"}
+];
+
+function filterDatabase() {
+const search = document.getElementById("dbSearch")
+.value.toLowerCase();
+
+const position = document.getElementById("dbPosition").value;
+
+const results = footballPlayers.filter(player =>
+player.name.toLowerCase().includes(search) &&
+(position === "All" || player.position === position)
+);
+
+document.getElementById("dbCount").innerText =
+results.length + " players found";
+
+document.getElementById("playerDatabase").innerHTML =
+results.map(player => `
+<div class="db-card">
+<div class="db-rating">${player.rating}</div>
+<h3>${player.name}</h3>
+<p>Position: ${player.position}</p>
+<p>Club: ${player.club}</p>
+</div>
+`).join("") || "<p>No players found.</p>";
+}
+
+filterDatabase();
+</script>
+
 <footer>
 <h3>eFootball Gaming</h3>
 <p>Made for football gaming fans.</p>
