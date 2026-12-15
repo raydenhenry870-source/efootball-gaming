@@ -1,4 +1,100 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eFootball Gaming</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#080d18;
+color:white
+}
+header{
+background:#101d32;
+padding:22px;
+text-align:center;
+border-bottom:2px solid #00d9ff
+}
+header h1{color:#00d9ff;margin:0}
+nav{
+display:flex;
+justify-content:center;
+gap:20px;
+padding:16px;
+background:#14243d;
+flex-wrap:wrap
+}
+nav a{color:white;text-decoration:none}
+.hero{
+padding:65px 20px;
+text-align:center;
+background:linear-gradient(135deg,#063b68,#080d18)
+}
+.hero h2{font-size:32px;color:#00e5ff}
+button{
+background:#00d9ff;
+border:0;
+padding:13px 25px;
+border-radius:8px;
+font-weight:bold
+}
+section{padding:25px}
+.card{
+background:#14243d;
+padding:20px;
+margin:15px 0;
+border-radius:12px;
+border:1px solid #263c59
+}
+.card h3{color:#00d9ff}
+.players{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px
+}
+.player{
+background:#14243d;
+padding:18px 8px;
+text-align:center;
+border-radius:12px
+}
+.player h3{color:#00d9ff}
+footer{
+background:#101d32;
+padding:25px;
+text-align:center;
+color:#aaa
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚽ eFootball Gaming</h1>
+<p>THE HOME OF FOOTBALL GAMERS</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#players">Players</a>
+<a href="#news">News</a>
+<a href="#tips">Tips</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>WELCOME GAMERS!</h2>
+<p>Your ultimate destination for eFootball news,
+player guides and gaming tips.</p>
+<button onclick="document.getElementById('players').scrollIntoView()">
+EXPLORE PLAYERS
+</button>
+</div>
+
+
 <section id="players">
 <h2>⭐ Featured Superstars</h2>
 
@@ -34,3 +130,41 @@
 
 </div>
 </section>
+
+
+<section id="news">
+<h2>🔥 Gaming News</h2>
+<div class="card">
+<h3>Latest eFootball Updates</h3>
+<p>Find gaming updates, new features
+and football gaming information here.</p>
+</div>
+<div class="card">
+<h3>Player Updates</h3>
+<p>Discover player cards and their abilities.</p>
+</div>
+</section>
+
+<section id="tips">
+<h2>🎮 Gaming Tips</h2>
+<div class="card">
+<h3>Best Player Training</h3>
+<p>Learn how to improve your players
+and build a stronger team.</p>
+</div>
+<div class="card">
+<h3>Best Formations</h3>
+<p>Explore formations and strategies
+to improve your gameplay.</p>
+</div>
+</section>
+
+<footer>
+<h3>eFootball Gaming</h3>
+<p>Made for football gaming fans.</p>
+<p>Fan website. Not affiliated with KONAMI.</p>
+<p>© 2026 eFootball Gaming</p>
+</footer>
+
+</body>
+</html>
