@@ -266,6 +266,82 @@ Demo leaderboard – sample scores.
 </p>
 </section>
 
+<section id="admin" style="padding:25px;background:#080d18">
+<h2 style="color:#00d9ff">⚙️ ADMIN DASHBOARD</h2>
+<p>Welcome to eFootball Gaming Control Center</p>
+
+<div class="players">
+
+<div class="card">
+<h3>👥 Gamers</h3>
+<h2>150</h2>
+<p>Total registered (demo)</p>
+</div>
+
+<div class="card">
+<h3>📰 News</h3>
+<h2>12</h2>
+<p>Sample articles</p>
+</div>
+
+<div class="card">
+<h3>🏆 Rankings</h3>
+<h2>25</h2>
+<p>Sample entries</p>
+</div>
+
+<div class="card">
+<h3>🌐 Website</h3>
+<h2 style="color:#00ff88">ONLINE</h2>
+<p>Website status</p>
+</div>
+
+</div>
+
+<div class="card">
+<h3>📢 Create Announcement</h3>
+
+<input id="announcement"
+placeholder="Enter announcement..."
+style="width:100%;padding:13px;margin:10px 0">
+
+<button onclick="publishAnnouncement()">
+Publish Announcement
+</button>
+
+<p id="adminMessage"></p>
+</div>
+
+<div class="card">
+<h3>📋 Announcement Preview</h3>
+<p id="announcementPreview">
+No announcements yet.
+</p>
+</div>
+
+</section>
+
+<script>
+function publishAnnouncement(){
+const message =
+document.getElementById("announcement").value.trim();
+
+if(!message){
+document.getElementById("adminMessage").innerText =
+"Please enter an announcement.";
+return;
+}
+
+document.getElementById("announcementPreview").innerText =
+message;
+
+document.getElementById("adminMessage").innerText =
+"Announcement preview updated!";
+
+document.getElementById("announcement").value = "";
+}
+</script>
+
 <footer>
 <h3>eFootball Gaming</h3>
 <p>Made for football gaming fans.</p>
